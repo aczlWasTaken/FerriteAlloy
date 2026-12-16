@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "ferritealloy",
+  "version": "${version}",
+  "name": "FerriteAlloy",
+  "description": "Reduces memory usage. A fork of FerriteCore by malte0811.",
+  "icon": "assets/ferritealloy/icon.png",
+  "authors": [
+    "${mod_author}"
+  ],
+  "contributors": [
+    "malte0811 (original FerriteCore author)"
+  ],
+  "license": "MIT AND LicenseRef-PolyForm-Shield-1.0.0",
+  "environment": "*",
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": ">=${mc_version} <${mc_version_below}"
+  },
+  "breaks": {
+    "hydrogen": "<=0.3"
+  },
+  "custom": {
+    "ferritecore:disabled_options": [
+      "replaceNeighborLookup",
+      "replacePropertyMap",
+      "blockstateCacheDeduplication",
+      "dataComponentPatch",
+      "useSmallThreadingDetector",
+      "compactFastMap"
+    ]
+  },
+  "mixins": [
+    "ferritealloy.accessors.mixin.json",
+    "ferritealloy.blockstatecache.mixin.json",
+    "ferritealloy.fastmap.mixin.json",
+    "ferritealloy.datacomponents.mixin.json",
+    "ferritealloy.threaddetec.mixin.json",
+    "ferritealloy.modelparts.mixin.json",
+    "ferritealloy.unifont.mixin.json",
+    "ferritealloy.lightlayers.mixin.json",
+    "ferritealloy.lightupdates.mixin.json",
+    "ferritealloy.bakedquad.mixin.json",
+    "ferritealloy.singlevalue.mixin.json",
+    "ferritealloy.structureblocks.mixin.json",
+    "ferritealloy.codeccompressors.mixin.json",
+    "ferritealloy.climate.mixin.json",
+    "ferritealloy.occlusionfaces.mixin.json",
+    "ferritealloy.lazydfu.mixin.json",
+    "ferritealloy.mixincopies.mixin.json",
+    "ferritealloy.chunksharing.mixin.json",
+    "ferritealloy.lightsharing.mixin.json",
+    "ferritealloy.templatenbt.mixin.json",
+    "ferritealloy.gui.mixin.json",
+    "ferritealloy.dfucaches.mixin.json",
+    "ferritealloy.templateevict.mixin.json",
+    "ferritealloy.noisechunk.mixin.json",
+    "ferritealloy.noisebiomes.mixin.json",
+    "ferritealloy.lazyblockmodels.mixin.json",
+    "ferritealloy.mixinsources.mixin.json",
+    "ferritealloy.spritepixels.mixin.json",
+    "ferritealloy.nativepurge.mixin.json",
+    "ferritealloy.chunkbuffers.mixin.json",
+    "ferritealloy.chunkheaps.mixin.json",
+    "ferritealloy.biometemperature.mixin.json",
+    "ferritealloy.imposterchunks.mixin.json",
+    "ferritealloy.chunkcollections.mixin.json",
+    "ferritealloy.statecachesharing.mixin.json",
+    "ferritealloy.sharedstrings.mixin.json",
+    "ferritealloy.reclamation.mixin.json",
+    "ferritealloy.pendingticks.mixin.json",
+    "ferritealloy.pendingtickprobes.mixin.json",
+    "ferritealloy.memoryreserve.mixin.json"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "ferritealloy.mixin.spritepixels",
+  "compatibilityLevel": "JAVA_17",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8",
+  "plugin": "ferritealloy.mixin.spritepixels.Config",
+  "mixins": [],
+  "client": [
+    "SpriteContentsMixin",
+    "TextureAtlasMixin"
+  ]
+}

@@ -1,0 +1,73 @@
+name: Bug report
+description: Something goes wrong with FerriteAlloy installed (a crash, a glitch, a mod conflict)
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please don't report FerriteAlloy problems to FerriteCore: its author isn't involved with this fork.
+  - type: dropdown
+    id: minecraft
+    attributes:
+      label: Minecraft version
+      options:
+        - 26.1.x
+        - "26.2"
+        - "26.3"
+        - "26.4"
+        - "26.4.1"
+        - Other (say which below)
+    validations:
+      required: true
+  - type: input
+    id: jar
+    attributes:
+      label: FerriteAlloy jar
+      description: The exact file name.
+      placeholder: ferritealloy-1.0.0+mc26.4-fabric.jar
+    validations:
+      required: true
+  - type: input
+    id: loader
+    attributes:
+      label: Fabric Loader version
+      placeholder: "0.18.4"
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where does it happen?
+      options:
+        - Singleplayer
+        - Client on a multiplayer server
+        - Dedicated server
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the steps that lead to it, and whether it happens every time.
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: Options you changed
+      description: Paste config/ferritealloy.mixin.properties, or write "defaults". If a Risky or Dangerous option is on, does the problem go away when you turn it off?
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Other mods
+      description: Your mod list, or "none". Does it still happen with FerriteAlloy as the only mod?
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log or crash report
+      description: Attach logs/latest.log (and the file from crash-reports/ if the game crashed), or link a paste site. The whole file please; the cause is often far above the end.
+    validations:
+      required: true

@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "package": "ferritealloy.mixin.lightsharing",
+  "compatibilityLevel": "JAVA_17",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8",
+  "plugin": "ferritealloy.mixin.lightsharing.Config",
+  "mixins": [
+    "DataLayerMixin",
+    "LayerLightSectionStorageMixin",
+    "MinecraftServerMixin",
+    "PlayerChunkSenderMixin",
+    "ServerCommonPacketListenerImplLightAccess"
+  ],
+  "client": [
+    "ClientPacketListenerMixin"
+  ]
+}

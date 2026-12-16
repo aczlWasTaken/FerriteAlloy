@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "ferritealloy.mixin.blockstatecache",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8",
+  "plugin": "ferritealloy.mixin.blockstatecache.Config",
+  "mixins": [
+    "BlockStateBaseMixin",
+    "BlockStateCacheMixin"
+  ]
+}
