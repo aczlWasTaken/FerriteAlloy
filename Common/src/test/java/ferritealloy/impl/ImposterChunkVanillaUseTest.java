@@ -36,6 +36,8 @@ public class ImposterChunkVanillaUseTest {
             "skyLightSources", "Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;"
     );
 
+    private static final Set<String> OVERRIDDEN_BY_MIXIN = Set.of("collectBiomesInPalette(Ljava/util/Set;)V");
+
     private static final Map<String, ClassModel> CHUNK_CLASSES = new HashMap<>();
     private static final Set<String> FIELD_USER_CLASSES = new TreeSet<>();
     private static int classesRead;
@@ -176,6 +178,7 @@ public class ImposterChunkVanillaUseTest {
                         CHUNK_ACCESS + ".getSkyLightSources()Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;",
                         CHUNK_ACCESS + ".initializeLightSources()V",
                         CHUNK_ACCESS + ".getNoiseBiome(III)Lnet/minecraft/core/Holder;",
+                        CHUNK_ACCESS + ".collectBiomesInPalette(Ljava/util/Set;)V",
                         PROTO_CHUNK + ".getNoiseBiome(III)Lnet/minecraft/core/Holder;",
                         PROTO_CHUNK + ".setBlockState(Lnet/minecraft/core/BlockPos;"
                                 + "Lnet/minecraft/world/level/block/state/BlockState;I)"
@@ -190,11 +193,26 @@ public class ImposterChunkVanillaUseTest {
         Set<String> notOverridden = new TreeSet<>();
         for (String id : methodsReachingTheFields()) {
             String methodKey = id.substring(id.indexOf('.') + 1);
-            if (!declares(IMPOSTER, methodKey)) {
+            if (!declares(IMPOSTER, methodKey) && !OVERRIDDEN_BY_MIXIN.contains(methodKey)) {
                 notOverridden.add(id);
             }
         }
         assertEquals(Set.of(), notOverridden);
+    }
+
+    @Test
+    void theMixinDeclaresTheOverridesCountedOn() throws IOException {
+        String mixin = "ferritealloy/mixin/imposterchunks/ImposterProtoChunkMixin.class";
+        try (InputStream in = ImposterChunkVanillaUseTest.class.getClassLoader().getResourceAsStream(mixin)) {
+            assertNotNull(in, mixin + " not found");
+            ClassModel model = ClassFile.of().parse(in.readAllBytes());
+            for (String methodKey : OVERRIDDEN_BY_MIXIN) {
+                assertTrue(model.methods().stream().anyMatch(m -> key(m).equals(methodKey)
+                                && m.flags().has(java.lang.reflect.AccessFlag.PUBLIC)
+                                && !m.flags().has(java.lang.reflect.AccessFlag.STATIC)),
+                        "ImposterProtoChunkMixin doesn't override " + methodKey);
+            }
+        }
     }
 
     @Test

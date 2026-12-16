@@ -144,6 +144,12 @@ public class ChunkCollectionsVanillaUseTest {
             if (element instanceof InvokeInstruction invoke && invoke.owner().asInternalName().equals(target.type)) {
                 return invoke.name().stringValue();
             }
+            if (target.allowedCalls == null && element instanceof InvokeInstruction copy
+                    && copy.owner().asInternalName().equals("java/util/ArrayList")
+                    && copy.name().stringValue().equals("<init>")
+                    && copy.type().stringValue().equals("(Ljava/util/Collection;)V")) {
+                return "copied into an ArrayList";
+            }
             if (element instanceof java.lang.classfile.Instruction insn) {
                 switch (insn.opcode()) {
                     case ARETURN, ASTORE, ASTORE_0, ASTORE_1, ASTORE_2, ASTORE_3, PUTFIELD, PUTSTATIC, AASTORE ->

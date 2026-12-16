@@ -172,10 +172,8 @@ public class FerriteConfig {
         );
         SMALL_CHUNK_MESH_HEAPS = builder.createOption(
                 "smallChunkMeshHeaps",
-                "Keep the chunk geometry sent to the graphics card in blocks of 36 MB (8 MB for the sorting data of" +
-                        " water and glass) instead of 128 MB (32 MB), adding blocks as more chunks are drawn, instead" +
-                        " of reserving about 400 MB of them when a world opens. Also applies with Sodium, which" +
-                        " leaves vanilla's blocks allocated but unused (client only)"
+                "No effect on Minecraft 26.2 and later, which already creates its chunk geometry blocks only when" +
+                        " chunks need them; kept so existing config files stay valid (client only)"
         );
         COMPACT_EMPTY_CHUNK_COLLECTIONS = builder.createOption(
                 "compactEmptyChunkCollections",

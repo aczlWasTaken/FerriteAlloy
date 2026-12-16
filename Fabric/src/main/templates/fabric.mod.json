@@ -61,7 +61,6 @@
     "ferritealloy.spritepixels.mixin.json",
     "ferritealloy.nativepurge.mixin.json",
     "ferritealloy.chunkbuffers.mixin.json",
-    "ferritealloy.chunkheaps.mixin.json",
     "ferritealloy.biometemperature.mixin.json",
     "ferritealloy.imposterchunks.mixin.json",
     "ferritealloy.chunkcollections.mixin.json",

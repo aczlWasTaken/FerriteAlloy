@@ -16,10 +16,10 @@ public final class FerriteCoreNotice {
             return;
         }
         shown = true;
-        minecraft.getToastManager().addToast(SystemToast.multiline(minecraft,
+        SystemToast.add(minecraft.gui.toastManager(),
                 SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                 Component.literal("FerriteCore is installed"),
                 Component.literal("Installing it with FerriteAlloy is not recommended. FerriteAlloy switched"
-                        + " FerriteCore's options off; remove FerriteCore.")));
+                        + " FerriteCore's options off; remove FerriteCore."));
     }
 }

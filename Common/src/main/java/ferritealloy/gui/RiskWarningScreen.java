@@ -52,7 +52,7 @@ public class RiskWarningScreen extends Screen {
         buttons.addChild(Button.builder(Component.literal("Go back"), b -> this.onClose()).width(150).build());
         enableButton = buttons.addChild(Button.builder(Component.literal("Enable"), b -> {
             onEnable.run();
-            this.minecraft.setScreen(parent);
+            this.minecraft.gui.setScreen(parent);
         }).width(150).build());
         layout.addChild(buttons);
 
@@ -89,6 +89,6 @@ public class RiskWarningScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 }

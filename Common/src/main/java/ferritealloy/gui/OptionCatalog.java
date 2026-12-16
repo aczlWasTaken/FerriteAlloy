@@ -74,9 +74,8 @@ public final class OptionCatalog {
                     "A chunk that needs more room grows its buffer the way vanilla grows its other buffers. Saves" +
                             " nothing with Sodium, which builds chunks its own way."),
             new Entry(FerriteConfig.SMALL_CHUNK_MESH_HEAPS, "Small chunk mesh heaps", Section.ALLOY, Tier.SAFE,
-                    "When the drawn chunks need more room, the game adds another block the way it does at high" +
-                            " render distances in vanilla; with smaller blocks that happens more often, which costs a" +
-                            " moment of graphics driver work each time. Every chunk still fits in an empty block."),
+                    "Does nothing on this Minecraft version: since 26.2 the game creates these blocks only when" +
+                            " chunks need them, and one upload can be larger than a smaller block would hold."),
             new Entry(FerriteConfig.REMOVE_BIOME_TEMPERATURE_CACHE, "No biome temperature cache", Section.ALLOY,
                     Tier.SAFE, "Gives the same temperatures, so snow, ice and rain end up where they did. Working" +
                             " them out each time is no slower than the cache in most biomes and slightly slower in" +

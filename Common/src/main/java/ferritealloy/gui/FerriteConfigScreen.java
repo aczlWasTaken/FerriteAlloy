@@ -17,13 +17,14 @@ import net.minecraft.client.gui.components.ContainerObjectSelectionList;
 import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.MultiLineTextWidget;
 import net.minecraft.client.gui.components.StringWidget;
-import net.minecraft.client.gui.components.TabButton;
+import net.minecraft.client.gui.components.tabs.MenuTabBar;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.tabs.Tab;
 import net.minecraft.client.gui.components.tabs.TabManager;
-import net.minecraft.client.gui.components.tabs.TabNavigationBar;
 import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.client.gui.layouts.FrameLayout;
+import net.minecraft.client.gui.layouts.Layout;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.Screen;
@@ -59,7 +60,7 @@ public class FerriteConfigScreen extends Screen {
     private final Map<Section, SectionTab> sectionTabByKey = new EnumMap<>(Section.class);
     private final Map<Tier, TierTab> tierTabByKey = new EnumMap<>(Tier.class);
     private final List<TierButton> tierButtons = new ArrayList<>();
-    private @Nullable TabNavigationBar sectionBar;
+    private @Nullable MenuTabBar sectionBar;
     private @Nullable MultiLineTextWidget tierDescription;
     private @Nullable OptionList list;
     private @Nullable StringWidget restartNotice;
@@ -95,7 +96,7 @@ public class FerriteConfigScreen extends Screen {
     @Override
     protected void init() {
         initializing = true;
-        sectionBar = TabNavigationBar.builder(sectionTabs, this.width)
+        sectionBar = MenuTabBar.builder(sectionTabs, this.width)
                 .addTabs(sectionTabByKey.get(Section.CORE), sectionTabByKey.get(Section.ALLOY))
                 .build();
         this.addRenderableWidget(sectionBar);
@@ -113,7 +114,7 @@ public class FerriteConfigScreen extends Screen {
         footerButtons.add(this.addRenderableWidget(Button.builder(Component.literal("Reset to Defaults"), b -> resetToDefaults())
                 .width(100).tooltip(Tooltip.create(Component.literal("Set every option back to what FerriteAlloy turns on by"
                         + " default. Nothing is saved until you press Done."))).build()));
-        footerButtons.add(this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> this.minecraft.setScreen(parent))
+        footerButtons.add(this.addRenderableWidget(Button.builder(CommonComponents.GUI_CANCEL, b -> this.minecraft.gui.setScreen(parent))
                 .width(100).build()));
         footerButtons.add(this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
                 .width(100).build()));
@@ -130,7 +131,7 @@ public class FerriteConfigScreen extends Screen {
         if (sectionBar == null || list == null || tierDescription == null || restartNotice == null) {
             return;
         }
-        sectionBar.updateWidth(this.width);
+        sectionBar.arrangeElements(this.width);
         int top = sectionBar.getRectangle().bottom() + 4;
 
         int tabsWidth = Math.min(400, this.width) - 28;
@@ -268,7 +269,7 @@ public class FerriteConfigScreen extends Screen {
         Option option = entry.option();
         if (value && entry.tier().needsWarning()) {
             button.setValue(false);
-            this.minecraft.setScreen(new RiskWarningScreen(this, entry, () -> {
+            this.minecraft.gui.setScreen(new RiskWarningScreen(this, entry, () -> {
                 setPending(option, true);
                 refreshContent();
             }));
@@ -335,7 +336,7 @@ public class FerriteConfigScreen extends Screen {
             });
         } catch (IOException e) {
             LOGGER.error("Could not save FerriteAlloy settings to {}", configFile, e);
-            SystemToast.add(this.minecraft.getToastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+            SystemToast.add(this.minecraft.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                     Component.literal("Settings not saved"), Component.literal("Can't write the config file"));
         }
     }
@@ -343,7 +344,7 @@ public class FerriteConfigScreen extends Screen {
     @Override
     public void onClose() {
         save();
-        this.minecraft.setScreen(parent);
+        this.minecraft.gui.setScreen(parent);
     }
 
     static ChatFormatting tierColor(Tier tier) {
@@ -373,6 +374,11 @@ public class FerriteConfigScreen extends Screen {
         @Override
         public void doLayout(ScreenRectangle screenRectangle) {
         }
+
+        @Override
+        public Layout getLayout() {
+            return EMPTY_LAYOUT;
+        }
     }
 
     private record TierTab(Tier tier) implements Tab {
@@ -393,9 +399,16 @@ public class FerriteConfigScreen extends Screen {
         @Override
         public void doLayout(ScreenRectangle screenRectangle) {
         }
+
+        @Override
+        public Layout getLayout() {
+            return EMPTY_LAYOUT;
+        }
     }
 
-    private static class TierButton extends TabButton {
+    private static final Layout EMPTY_LAYOUT = new FrameLayout();
+
+    private static class TierButton extends MenuTabBar.MenuTabButton {
         private final TabManager manager;
         private final TierTab tab;
 

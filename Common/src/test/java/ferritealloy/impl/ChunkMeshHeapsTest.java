@@ -33,35 +33,18 @@ class ChunkMeshHeapsTest {
     }
 
     @Test
-    void vanillaCreatesTheBuffersTheSizesWereWorkedOutFor() throws IOException {
+    void vanillaStillSharesOneStagingBuffer() throws IOException {
         byte[] bytes;
-        try (InputStream in = ClassLoader.getSystemResourceAsStream(DISPATCHER + ".class")) {
-            assertNotNull(in, "SectionRenderDispatcher is not on the test classpath");
+        try (InputStream in = ClassLoader.getSystemResourceAsStream(UBER_BUFFER + ".class")) {
+            assertNotNull(in, "UberGpuBuffer is not on the test classpath");
             bytes = in.readAllBytes();
         }
         ClassModel model = ClassFile.of().parse(bytes);
-        MethodModel lambda = model.methods().stream()
-                .filter(m -> m.methodName().equalsString("lambda$new$0"))
-                .findFirst().orElseThrow(() -> new AssertionError("lambda$new$0 not found"));
-        List<Object> constants = new ArrayList<>();
-        int[] constructorCalls = {0};
-        lambda.code().orElseThrow().forEach(element -> {
-            if (element instanceof ConstantInstruction constant && constant.constantValue() instanceof Integer value) {
-                constants.add(value);
-            } else if (element instanceof InvokeInstruction invoke && invoke.opcode() == Opcode.INVOKESPECIAL
-                    && invoke.owner().asInternalName().equals(UBER_BUFFER) && invoke.name().equalsString("<init>")) {
-                assertEquals(
-                        "(Ljava/lang/String;IIILcom/mojang/blaze3d/systems/GpuDevice;ILcom/mojang/blaze3d/GraphicsWorkarounds;)V",
-                        invoke.type().stringValue()
-                );
-                constructorCalls[0]++;
-            }
-        });
-        assertEquals(2, constructorCalls[0], "one vertex buffer per layer and one index buffer");
-        assertEquals(List.<Object>of(
-                GpuBuffer.USAGE_VERTEX, ChunkMeshHeaps.VANILLA_VERTEX_HEAP, ChunkMeshHeaps.VERTEX_STAGING,
-                GpuBuffer.USAGE_INDEX, ChunkMeshHeaps.VANILLA_INDEX_HEAP, 8, ChunkMeshHeaps.INDEX_STAGING
-        ), constants);
+        List<String> constructors = model.methods().stream()
+                .filter(m -> m.methodName().equalsString("<init>"))
+                .map(m -> m.methodType().stringValue())
+                .toList();
+        assertEquals(List.of("(Ljava/lang/String;IIILcom/mojang/blaze3d/vertex/StagingBuffer;)V"), constructors);
     }
 
     @Test

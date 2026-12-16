@@ -18,6 +18,6 @@ public class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL"))
     private void ferritealloy$observeScreen(CallbackInfo ci) {
         Minecraft mc = (Minecraft) (Object) this;
-        MemoryReclamation.screen(mc.level == null && mc.screen instanceof TitleScreen, mc.level != null);
+        MemoryReclamation.screen(mc.level == null && mc.gui.screen() instanceof TitleScreen, mc.level != null);
     }
 }

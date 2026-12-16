@@ -27,7 +27,7 @@ public class FerriteAlloyButton extends Button {
 
     public FerriteAlloyButton(Screen parent) {
         super(0, 0, SIZE, SIZE, Component.literal("FerriteAlloy Settings"),
-                b -> Minecraft.getInstance().setScreen(new FerriteConfigScreen(parent)), DEFAULT_NARRATION);
+                b -> Minecraft.getInstance().gui.setScreen(new FerriteConfigScreen(parent)), DEFAULT_NARRATION);
         this.setTooltip(Tooltip.create(Component.literal("FerriteAlloy Settings")));
     }
 
