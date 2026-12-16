@@ -54,17 +54,18 @@ public class SingleplayerSharingVanillaUseTest {
         container.findAttribute(Attributes.nestMembers()).orElseThrow().nestMembers()
                 .forEach(member -> nest.add(read(member.asInternalName())));
 
-        assertEquals(Map.of(
-                "PalettedContainer.getAndSet", Set.of("idFor", "getAndSet"),
-                "PalettedContainer.set", Set.of("idFor", "set"),
-                "PalettedContainer.read", Set.of("read", "getRaw"),
-                "PalettedContainer$Data.copyFrom", Set.of("idFor", "set"),
-                "PalettedContainer.onResize", Set.of("copyFrom", "idFor"),
-                "PalettedContainer.<init>", Set.of("idFor"),
-                "PalettedContainer.reencodeContents", Set.of("idFor"),
-                "PalettedContainer.pack", Set.of("getRaw"),
-                "PalettedContainer$Data.getSerializedSize", Set.of("getRaw"),
-                "PalettedContainer$Data.write", Set.of("getRaw")
+        assertEquals(Map.ofEntries(
+                Map.entry("PalettedContainer.getAndSet", Set.of("idFor", "getAndSet")),
+                Map.entry("PalettedContainer.set", Set.of("idFor", "set")),
+                Map.entry("PalettedContainer.read", Set.of("read", "getRaw")),
+                Map.entry("PalettedContainer.fillUnchecked", Set.of("idFor", "set")),
+                Map.entry("PalettedContainer$Data.copyFrom", Set.of("idFor", "set")),
+                Map.entry("PalettedContainer.onResize", Set.of("copyFrom", "idFor")),
+                Map.entry("PalettedContainer.<init>", Set.of("idFor")),
+                Map.entry("PalettedContainer.reencodeContents", Set.of("idFor")),
+                Map.entry("PalettedContainer.pack", Set.of("getRaw")),
+                Map.entry("PalettedContainer$Data.getSerializedSize", Set.of("getRaw")),
+                Map.entry("PalettedContainer$Data.write", Set.of("getRaw"))
         ), calls(
                 nest,
                 Set.of("net/minecraft/util/BitStorage", "net/minecraft/util/SimpleBitStorage",

@@ -11,6 +11,7 @@ import ferritealloy.mixin.config.IPlatformConfigHooks;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractCycleButton;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
@@ -97,7 +98,8 @@ public class FerriteConfigScreen extends Screen {
     protected void init() {
         initializing = true;
         sectionBar = MenuTabBar.builder(sectionTabs, this.width)
-                .addTabs(sectionTabByKey.get(Section.CORE), sectionTabByKey.get(Section.ALLOY))
+                .addTab(Component.literal(Section.CORE.title), sectionTabByKey.get(Section.CORE))
+                .addTab(Component.literal(Section.ALLOY.title), sectionTabByKey.get(Section.ALLOY))
                 .build();
         this.addRenderableWidget(sectionBar);
 
@@ -207,7 +209,7 @@ public class FerriteConfigScreen extends Screen {
 
     private void updateRestartNotice() {
         if (restartNotice != null) {
-            restartNotice.visible = needsRestart();
+            restartNotice.setVisible(needsRestart());
         }
     }
 
@@ -265,7 +267,7 @@ public class FerriteConfigScreen extends Screen {
         return text;
     }
 
-    private void onToggled(Entry entry, CycleButton<Boolean> button, boolean value) {
+    private void onToggled(Entry entry, AbstractCycleButton<Boolean> button, boolean value) {
         Option option = entry.option();
         if (value && entry.tier().needsWarning()) {
             button.setValue(false);
@@ -357,7 +359,6 @@ public class FerriteConfigScreen extends Screen {
     }
 
     private record SectionTab(Section section) implements Tab {
-        @Override
         public Component getTabTitle() {
             return Component.literal(section.title);
         }
@@ -382,7 +383,6 @@ public class FerriteConfigScreen extends Screen {
     }
 
     private record TierTab(Tier tier) implements Tab {
-        @Override
         public Component getTabTitle() {
             return Component.literal(tier.title);
         }
@@ -413,7 +413,7 @@ public class FerriteConfigScreen extends Screen {
         private final TierTab tab;
 
         TierButton(TabManager manager, TierTab tab) {
-            super(manager, tab, 80, 20);
+            super(manager, tab, 80, 20, tab.getTabTitle());
             this.manager = manager;
             this.tab = tab;
         }
@@ -460,9 +460,9 @@ public class FerriteConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             button.setPosition(this.getContentX(), this.getContentY());
-            button.extractRenderState(graphics, mouseX, mouseY, a);
+            button.extractRenderState(graphics);
         }
 
         @Override
@@ -484,9 +484,9 @@ public class FerriteConfigScreen extends Screen {
         }
 
         @Override
-        public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+        public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
             widget.setPosition(this.getContentXMiddle() - widget.getWidth() / 2, this.getContentY() + 6);
-            widget.extractRenderState(graphics, mouseX, mouseY, a);
+            widget.extractRenderState(graphics);
         }
 
         @Override

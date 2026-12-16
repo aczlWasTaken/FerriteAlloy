@@ -20,15 +20,16 @@ public abstract class ImposterProtoChunkMixin {
     private LevelChunk wrapped;
 
     @Inject(method = "<init>", at = @At("TAIL"))
-    private void ferritealloy$useWrappedChunkData(LevelChunk wrapped, boolean allowWrites, CallbackInfo ci) {
+    private void ferritealloy$useWrappedChunkData(LevelChunk wrapped, CallbackInfo ci) {
         ChunkAccessFields self = (ChunkAccessFields) this;
         self.ferritealloy$setSections(wrapped.getSections());
         self.ferritealloy$setSkyLightSources(wrapped.getSkyLightSources());
     }
 
-    public void collectBiomesInPalette(Set<Holder<Biome>> output) {
+    public Set<Holder<Biome>> collectBiomesInPalette(Set<Holder<Biome>> output) {
         if (wrapped.getSectionsCount() > 0) {
             output.add(wrapped.getLevel().palettedContainerFactory().defaultBiome());
         }
+        return output;
     }
 }

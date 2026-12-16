@@ -6,6 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(PalettedContainer.class)
 public class PalettedContainerMixin {
@@ -19,6 +20,11 @@ public class PalettedContainerMixin {
     )
     private void ferritealloy$shareAfterConstruction(CallbackInfo ci) {
         SingleValueContainers.share((PalettedContainer<?>) (Object) this);
+    }
+
+    @Inject(method = "fromInitializer", at = @At("RETURN"))
+    private static void ferritealloy$shareInitialized(CallbackInfoReturnable<PalettedContainer<?>> cir) {
+        SingleValueContainers.share(cir.getReturnValue());
     }
 
     @Inject(method = "read", at = @At("HEAD"))

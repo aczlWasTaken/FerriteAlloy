@@ -207,9 +207,7 @@ public class StructureTemplateNbtTest {
             tag = NbtIo.readCompressed(in, NbtAccounter.unlimitedHeap());
         }
         StructureTemplateNbt.internTemplate(tag);
-        StructureTemplate template = new StructureTemplate();
-        template.load(BuiltInRegistries.BLOCK, tag);
-        return template;
+        return StructureTemplate.load(BuiltInRegistries.BLOCK, tag);
     }
 
     @Test

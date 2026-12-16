@@ -230,7 +230,7 @@ public class StructureTemplateEvictionTest {
     @Test
     void templatesWithoutTheMixinAreNeverEvicted() {
         Map<String, Optional<StructureTemplate>> vanilla = new ConcurrentHashMap<>();
-        StructureTemplate template = new StructureTemplate();
+        StructureTemplate template = StructureTemplate.EMPTY;
         vanilla.put("v", Optional.of(template));
         StructureTemplateEviction<String, StructureTemplate> plain = new StructureTemplateEviction<>();
         assertEquals(0, plain.sweep(vanilla, Integer.MAX_VALUE, 1));

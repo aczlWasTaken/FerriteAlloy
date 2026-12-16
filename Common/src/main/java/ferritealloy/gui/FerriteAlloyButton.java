@@ -3,11 +3,12 @@ package ferritealloy.gui;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -32,11 +33,11 @@ public class FerriteAlloyButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractContents(GuiGraphicsExtractor graphics) {
         this.extractDefaultSprite(graphics);
         if (loadIcon()) {
             int offset = (SIZE - ICON_SIZE) / 2;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, ICON, this.getX() + offset, this.getY() + offset, 0, 0,
+            graphics.blit(GuiPipeline.TEXTURED, ICON, this.getX() + offset, this.getY() + offset, 0, 0,
                     ICON_SIZE, ICON_SIZE, ICON_TEXTURE_SIZE, ICON_TEXTURE_SIZE, ICON_TEXTURE_SIZE, ICON_TEXTURE_SIZE,
                     ARGB.white(this.alpha));
         } else {
@@ -56,8 +57,10 @@ public class FerriteAlloyButton extends Button {
                     NativeImage logo = NativeImage.read(in);
                     NativeImage icon = downscale(logo, ICON_TEXTURE_SIZE);
                     logo.close();
+                    TextureResources texture = TextureResources.from2dImage(() -> "FerriteAlloy settings icon", icon);
+                    icon.close();
                     Minecraft.getInstance().getTextureManager()
-                            .register(ICON, new DynamicTexture(() -> "FerriteAlloy settings icon", icon));
+                            .registerProvider(ICON, new ExternalTextureProvider(texture));
                     iconLoaded = true;
                 }
             } catch (Exception e) {

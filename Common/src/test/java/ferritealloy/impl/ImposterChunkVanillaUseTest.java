@@ -36,7 +36,7 @@ public class ImposterChunkVanillaUseTest {
             "skyLightSources", "Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;"
     );
 
-    private static final Set<String> OVERRIDDEN_BY_MIXIN = Set.of("collectBiomesInPalette(Ljava/util/Set;)V");
+    private static final Set<String> OVERRIDDEN_BY_MIXIN = Set.of("collectBiomesInPalette(Ljava/util/Set;)Ljava/util/Set;");
 
     private static final Map<String, ClassModel> CHUNK_CLASSES = new HashMap<>();
     private static final Set<String> FIELD_USER_CLASSES = new TreeSet<>();
@@ -177,9 +177,9 @@ public class ImposterChunkVanillaUseTest {
                         CHUNK_ACCESS + ".getSections()[Lnet/minecraft/world/level/chunk/LevelChunkSection;",
                         CHUNK_ACCESS + ".getSkyLightSources()Lnet/minecraft/world/level/lighting/ChunkSkyLightSources;",
                         CHUNK_ACCESS + ".initializeLightSources()V",
-                        CHUNK_ACCESS + ".getNoiseBiome(III)Lnet/minecraft/core/Holder;",
-                        CHUNK_ACCESS + ".collectBiomesInPalette(Ljava/util/Set;)V",
-                        PROTO_CHUNK + ".getNoiseBiome(III)Lnet/minecraft/core/Holder;",
+                        CHUNK_ACCESS + ".getBiome(III)Lnet/minecraft/core/Holder;",
+                        CHUNK_ACCESS + ".collectBiomesInPalette(Ljava/util/Set;)Ljava/util/Set;",
+                        PROTO_CHUNK + ".getBiome(III)Lnet/minecraft/core/Holder;",
                         PROTO_CHUNK + ".setBlockState(Lnet/minecraft/core/BlockPos;"
                                 + "Lnet/minecraft/world/level/block/state/BlockState;I)"
                                 + "Lnet/minecraft/world/level/block/state/BlockState;"

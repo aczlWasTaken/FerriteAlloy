@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(StructureTemplate.class)
 public class StructureTemplateLoadMixin {
     @Inject(
-            method = "load(Lnet/minecraft/core/HolderGetter;Lnet/minecraft/nbt/CompoundTag;)V",
+            method = "loadFrom(Lnet/minecraft/core/HolderGetter;Lnet/minecraft/nbt/CompoundTag;)V",
             at = @At("HEAD")
     )
     private void ferritealloy$internNbt(HolderGetter<Block> blockLookup, CompoundTag tag, CallbackInfo ci) {

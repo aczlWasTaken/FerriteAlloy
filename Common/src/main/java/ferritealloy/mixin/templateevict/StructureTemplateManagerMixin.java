@@ -11,7 +11,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
@@ -40,14 +39,9 @@ public abstract class StructureTemplateManagerMixin implements StructureTemplate
         }
     }
 
-    @ModifyArg(
-            method = "getOrCreate",
-            at = @At(value = "INVOKE", target = "Ljava/util/Map;put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"),
-            index = 1
-    )
-    private Object ferritealloy$pinCreated(Object value) {
-        StructureTemplateEviction.pinCreated(value);
-        return value;
+    @Inject(method = "store", at = @At("HEAD"))
+    private void ferritealloy$pinStored(Identifier id, StructureTemplate template, CallbackInfo ci) {
+        StructureTemplateEviction.pin(template);
     }
 
     @Inject(method = "tryLoad", at = @At("HEAD"), cancellable = true)

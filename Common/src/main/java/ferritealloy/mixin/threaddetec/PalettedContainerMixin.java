@@ -21,6 +21,8 @@ public class PalettedContainerMixin implements SmallThreadDetectable {
                     "<init>(Ljava/lang/Object;Lnet/minecraft/world/level/chunk/Strategy;)V",
                     "<init>(Lnet/minecraft/world/level/chunk/PalettedContainer;)V",
                     "<init>(Lnet/minecraft/world/level/chunk/Strategy;Lnet/minecraft/world/level/chunk/Configuration;Lnet/minecraft/util/BitStorage;Lnet/minecraft/world/level/chunk/Palette;)V",
+                    "<init>(Ljava/lang/Object;Lnet/minecraft/world/level/chunk/Strategy;I)V",
+                    "<init>(Lnet/minecraft/world/level/chunk/Strategy;I)V",
             },
             at = @At("TAIL")
     )

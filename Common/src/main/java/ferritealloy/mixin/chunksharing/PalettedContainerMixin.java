@@ -24,6 +24,11 @@ public class PalettedContainerMixin {
         }
     }
 
+    @Inject(method = "fillUnchecked", at = @At("HEAD"))
+    private void ferritealloy$copyFrozenBeforeFill(CallbackInfo ci) {
+        SingleplayerChunkSharing.beforeWrite((PalettedContainer<?>) (Object) this);
+    }
+
     @Inject(method = "read", at = @At("HEAD"))
     private void ferritealloy$copyFrozenBeforeRead(CallbackInfo ci) {
         SingleplayerChunkSharing.beforeWrite((PalettedContainer<?>) (Object) this);

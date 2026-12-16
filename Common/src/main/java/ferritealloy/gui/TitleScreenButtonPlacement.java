@@ -46,7 +46,7 @@ public final class TitleScreenButtonPlacement {
 
     private static boolean isFree(int x, int y, int size, List<? extends GuiEventListener> children) {
         for (GuiEventListener child : children) {
-            if (child instanceof AbstractWidget w && w.visible
+            if (child instanceof AbstractWidget w && w.isVisible()
                     && x < w.getRight() && w.getX() < x + size && y < w.getBottom() && w.getY() < y + size) {
                 return false;
             }

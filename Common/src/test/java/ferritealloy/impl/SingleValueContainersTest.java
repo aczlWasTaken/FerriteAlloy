@@ -136,4 +136,33 @@ public class SingleValueContainersTest {
         SingleValueContainers.share(own);
         assertTrue(SingleValueContainers.sameData(first, own));
     }
+
+    @Test
+    public void initializerBuiltContainersShareOnceFilled() {
+        Values v = values();
+        var uniform = PalettedContainer.fromInitializer(v.strategy, (x, y, z) -> v.a);
+        SingleValueContainers.share(uniform);
+        var plain = shared(v.a, v.strategy);
+        assertTrue(SingleValueContainers.sameData(uniform, plain));
+        assertAll(uniform, v.a);
+
+        var mixed = PalettedContainer.fromInitializer(v.strategy, (x, y, z) -> x == 0 ? v.b : v.a);
+        SingleValueContainers.share(mixed);
+        assertFalse(SingleValueContainers.sameData(mixed, plain));
+        assertSame(v.b, mixed.get(0, 0, 0));
+        assertSame(v.a, mixed.get(1, 0, 0));
+
+        uniform.set(1, 2, 3, v.c);
+        assertSame(v.c, uniform.get(1, 2, 3));
+        assertFalse(SingleValueContainers.sameData(uniform, plain));
+        assertAll(plain, v.a);
+    }
+
+    @Test
+    public void fromInitializerIsTheStaticFactoryTheMixinHooks() throws NoSuchMethodException {
+        var method = PalettedContainer.class.getDeclaredMethod(
+                "fromInitializer", Strategy.class, PalettedContainer.Initializer.class);
+        assertTrue(java.lang.reflect.Modifier.isStatic(method.getModifiers()));
+        assertEquals(PalettedContainer.class, method.getReturnType());
+    }
 }
