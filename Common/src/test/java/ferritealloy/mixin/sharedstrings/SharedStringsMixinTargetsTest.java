@@ -99,7 +99,26 @@ public class SharedStringsMixinTargetsTest {
                 }
             }
         }
-        assertEquals(7, handlers, "number of @ModifyArg handlers checked");
+        assertEquals(5, handlers, "number of @ModifyArg handlers checked");
+    }
+
+    @Test
+    public void advancementProgressMapConstructorOnlyStoresTheMap() throws IOException {
+        ClassNode target = read("net/minecraft/advancements/AdvancementProgress");
+        List<MethodNode> constructors = target.methods.stream()
+                .filter(m -> m.name.equals("<init>") && m.desc.equals("(Ljava/util/Map;)V")).toList();
+        assertEquals(1, constructors.size());
+        assertTrue(target.fields.stream().anyMatch(f -> f.name.equals("criteria") && f.desc.equals("Ljava/util/Map;")));
+        int stores = 0;
+        for (AbstractInsnNode insn : constructors.get(0).instructions) {
+            if (insn instanceof org.objectweb.asm.tree.FieldInsnNode field && field.getOpcode() == Opcodes.PUTFIELD
+                    && field.name.equals("criteria")) {
+                stores++;
+            } else if (insn instanceof MethodInsnNode invoke) {
+                assertEquals("<init>", invoke.name, "the constructor only calls super()");
+            }
+        }
+        assertEquals(1, stores);
     }
 
     @Test

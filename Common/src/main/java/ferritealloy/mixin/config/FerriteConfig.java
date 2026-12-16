@@ -206,16 +206,13 @@ public class FerriteConfig {
         );
         DROP_FINISHED_NOISE_CHUNKS = builder.createOptInOption(
                 "dropFinishedNoiseChunks",
-                "(Prototype) Let chunks that are still being generated forget their terrain noise caches once the" +
-                        " carvers step is done (vanilla never uses them again); a mod that asks for them later gets" +
-                        " them rebuilt"
+                "No effect on Minecraft 26.3 and later, which no longer keeps a chunk's terrain noise caches" +
+                        " between world generation steps; kept so existing config files stay valid"
         );
         DROP_NOISE_CHUNKS_AFTER_BIOMES = builder.createOptInOption(
                 "dropNoiseChunksAfterBiomes",
-                "(Prototype) Also free the terrain noise caches of chunks that are waiting at the outermost" +
-                        " world generation ring (after the biomes step). The terrain step builds them a second time," +
-                        " so every new chunk costs a little more CPU. Chunks that blend with old-world chunks keep" +
-                        " theirs. Needs dropFinishedNoiseChunks",
+                "No effect on Minecraft 26.3 and later (see dropFinishedNoiseChunks); kept so existing config" +
+                        " files stay valid. Needs dropFinishedNoiseChunks",
                 DROP_FINISHED_NOISE_CHUNKS
         );
         LAZY_BLOCK_STATE_MODELS = builder.createOptInOption(

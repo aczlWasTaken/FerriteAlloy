@@ -11,12 +11,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.Optional;
-
 @Mixin(PatchedDataComponentMap.class)
 public class PatchedDataComponentMapMixin {
     @Shadow
-    private Reference2ObjectMap<DataComponentType<?>, Optional<?>> patch;
+    private Reference2ObjectMap<DataComponentType<?>, Object> patch;
 
     @Shadow
     private boolean copyOnWrite;

@@ -54,8 +54,6 @@
     "ferritealloy.gui.mixin.json",
     "ferritealloy.dfucaches.mixin.json",
     "ferritealloy.templateevict.mixin.json",
-    "ferritealloy.noisechunk.mixin.json",
-    "ferritealloy.noisebiomes.mixin.json",
     "ferritealloy.lazyblockmodels.mixin.json",
     "ferritealloy.mixinsources.mixin.json",
     "ferritealloy.spritepixels.mixin.json",

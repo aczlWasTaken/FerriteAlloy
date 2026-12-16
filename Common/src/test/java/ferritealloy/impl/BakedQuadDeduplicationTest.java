@@ -18,7 +18,8 @@ public class BakedQuadDeduplicationTest {
     private static final Vector3fc D = new Vector3f(1, 0, 0);
 
     private static BakedQuad.MaterialInfo material(int tint, boolean shade) {
-        return new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, tint, shade, 0);
+        return new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, null, null, tint,
+                shade ? null : Direction.UP, 0);
     }
 
     private static BakedQuad quad(Vector3fc p0, long uv0, Direction direction, BakedQuad.MaterialInfo material) {

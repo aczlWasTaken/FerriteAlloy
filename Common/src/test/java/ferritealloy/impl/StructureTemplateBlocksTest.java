@@ -106,7 +106,7 @@ public class StructureTemplateBlocksTest {
         for (BlockPos pos : List.of(new BlockPos(-1, 101, 0), new BlockPos(128, 101, 0), new BlockPos(0, 101, 1_000),
                 new BlockPos(0, -101, 0))) {
             assertEquals(pos, StructureTemplateBlocks.internPosition(pos));
-            assertSame(StructureTemplateBlocks.internPosition(pos), StructureTemplateBlocks.internPosition(new BlockPos(pos)));
+            assertSame(StructureTemplateBlocks.internPosition(pos), StructureTemplateBlocks.internPosition(new BlockPos(pos.getX(), pos.getY(), pos.getZ())));
         }
         BlockPos.MutableBlockPos mutable = new BlockPos.MutableBlockPos(1, 102, 1);
         assertSame(mutable, StructureTemplateBlocks.internPosition(mutable));

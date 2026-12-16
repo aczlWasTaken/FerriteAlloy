@@ -217,7 +217,7 @@ public class LazyBlockStateModelsTest {
     }
 
     private static BakedQuad quad() {
-        BakedQuad.MaterialInfo material = new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, -1, true, 0);
+        BakedQuad.MaterialInfo material = new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, null, null, -1, null, 0);
         return new BakedQuad(new Vector3f(0, 0, 0), new Vector3f(0, 1, 0), new Vector3f(1, 1, 0),
                 new Vector3f(1, 0, 0), 1L, 2L, 3L, 4L, Direction.UP, material);
     }
@@ -245,10 +245,10 @@ public class LazyBlockStateModelsTest {
         Vector3fc after = interner.vector(new Vector3f(1, 2, 3));
         assertNotSame(during, after, "the loading-time table is no longer used");
         assertSame(after, interner.vector(new Vector3f(1, 2, 3)), "later bakes still share vectors");
-        BakedQuad.MaterialInfo material = new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, 0, true, 0);
+        BakedQuad.MaterialInfo material = new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, null, null, 0, null, 0);
         assertSame(material, interner.materialInfo(material));
         assertSame(material, interner.materialInfo(
-                new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, 0, true, 0)));
+                new BakedQuad.MaterialInfo(null, ChunkSectionLayer.SOLID, null, null, null, 0, null, 0)));
         BakedQuad quad = quad();
         assertSame(quad, interner.ferritealloy$internQuad(quad));
         assertNotSame(quad, interner.ferritealloy$internQuad(quad()), "whole quads are no longer interned");

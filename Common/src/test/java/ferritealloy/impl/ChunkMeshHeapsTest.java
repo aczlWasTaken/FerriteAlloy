@@ -1,6 +1,6 @@
 package ferritealloy.impl;
 
-import com.mojang.blaze3d.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.TlsfAllocator;
 import ferritealloy.gui.OptionCatalog;

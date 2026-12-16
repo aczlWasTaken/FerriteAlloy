@@ -14,12 +14,12 @@ import java.util.function.BooleanSupplier;
 @Mixin(MinecraftServer.class)
 public abstract class MinecraftServerMixin {
     @Shadow
-    public abstract StructureTemplateManager getStructureManager();
+    public abstract StructureTemplateManager getStructureTemplateManager();
 
     @Inject(method = "tickServer", at = @At("TAIL"))
     private void ferritealloy$evictIdleTemplates(BooleanSupplier haveTime, CallbackInfo ci) {
         int now = StructureTemplateEviction.advanceClock();
-        if ((Object) getStructureManager() instanceof StructureTemplateEviction.Holder holder) {
+        if ((Object) getStructureTemplateManager() instanceof StructureTemplateEviction.Holder holder) {
             holder.ferritealloy$tickEviction(now);
         }
     }

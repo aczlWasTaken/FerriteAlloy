@@ -142,24 +142,13 @@ public final class OptionCatalog {
                             " than in vanilla. It saves memory only after exploring: from almost nothing in a new" +
                             " world up to about 160 MB with 108 mods once every structure was loaded."),
             new Entry(FerriteConfig.DROP_FINISHED_NOISE_CHUNKS, "Drop finished terrain noise", Section.ALLOY,
-                    Tier.RISKY, "This is a prototype. Its tests and a benchmark pass, but nobody has played a world" +
-                            " with it yet.\n\nChunks at the edge of the loaded area that are partly" +
-                            " generated forget their terrain noise caches once caves are carved; vanilla never uses" +
-                            " them after that step. A world generation mod that reads them later gets them rebuilt," +
-                            " which costs some time while generating new chunks but gives the same terrain. A mod" +
-                            " that reads another chunk's noise caches from a different thread (already unsafe in" +
-                            " vanilla) could crash.\n\nOnly matters while new chunks are being generated; it saves" +
-                            " about 18-32 MB at render distance 8 and more at higher ones (31 MB at 16 with vanilla" +
-                            " content)."),
+                    Tier.RISKY, "Does nothing on this Minecraft version: since 26.3 the game builds a chunk's terrain" +
+                            " noise caches only for the step that uses them and frees them right after, which is" +
+                            " what this option did. Kept so existing settings files stay valid."),
             new Entry(FerriteConfig.DROP_NOISE_CHUNKS_AFTER_BIOMES, "Drop terrain noise earlier", Section.ALLOY,
-                    Tier.RISKY, "This is a prototype. Its tests pass and a benchmark ran, but nobody has played a" +
-                            " world with it yet. It only works together with \"Drop finished terrain noise\".\n\n" +
-                            "Frees the terrain noise caches of the outermost ring of partly generated chunks too," +
-                            " about 9-20 MB at render distance 8 and 15 MB at 16. The price: every new chunk builds" +
-                            " those caches twice (about 3 ms of CPU per chunk), so generating terrain takes a bit" +
-                            " more CPU. Chunks next to" +
-                            " old-version chunks keep their caches, so blended terrain stays exactly as it was.\n\n" +
-                            "Only matters while new chunks are being generated."),
+                    Tier.RISKY, "Does nothing on this Minecraft version: since 26.3 the game no longer keeps terrain" +
+                            " noise caches between world generation steps. Kept so existing settings files stay" +
+                            " valid. It only works together with \"Drop finished terrain noise\"."),
             new Entry(FerriteConfig.LAZY_BLOCK_STATE_MODELS, "Lazy block models", Section.ALLOY, Tier.RISKY,
                     "This is a prototype. Its tests pass and a benchmark ran, but nobody has played a world with it" +
                             " yet. Only for big mod sets: it saves about 15 MB with 108 mods and costs about 3 MB" +
